@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toko Batik Nusantara</title>
+</head>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: url('https://img.freepik.com/free-photo/feminine-clothes-hangers-white-background_53876-102378.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: #444;
+    line-height: 1.6;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: white;
+    z-index: -1;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to right, white, #724529);
+    padding: 15px 40px;
+    color: #fff;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    transition: all 0.3s ease;
+  }
+
+  .logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-container img {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: 2px solid white;
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: 1.8em;
+    font-weight: 700;
+    color:  #4f4f4f;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.15);
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav ul li a {
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: 0.3s ease;
+    position: relative;
+    color: #fff;
+  }
+
+  nav ul li a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: white;
+    transition: width 0.3s ease;
+  }
+
+  nav ul li a:hover::after {
+    width: 100%;
+  }
+
+  nav ul li a:hover {
+    color: #e0986ba3;
+  }
+
+  .hero {
+    text-align: center;
+    color: white;
+    padding: 90px 20px;
+    border-radius: 0 0 40px 40px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    margin-bottom: 50px;
+  }
+
+  .hero h2 {
+    font-size: 2.4em;
+    margin-bottom: 15px;
+    color:  #313131;
+  }
+
+  .hero p {
+    font-size: 1.1em;
+    max-width: 600px;
+    margin: 0 auto;
+    color:  #313131;
+    opacity: 0.9;
+  }
+
+  .Tentang {
+    background-color: #fff;
+    max-width: 850px;
+    margin: 60px auto;
+    padding: 40px 50px;
+    border-radius: 20px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .Tentang:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  .Tentang h3 {
+    color: rgb(140, 67, 3);
+    font-size: 2em;
+    margin-bottom: 20px;
+    text-align: center;
+    position: relative;
+  }
+
+  .Tentang h3::after {
+    content: "";
+    width: 80px;
+    height: 3px;
+    background: rgb(117, 56, 2);
+    display: block;
+    margin: 10px auto 0;
+    border-radius: 2px;
+  }
+
+  .produk-section {
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  .produk-section h3 {
+    color: rgb(140, 67, 3);
+    font-size: 1.9em;
+    margin-bottom: 25px;
+  }
+
+  .produk-section p {
+    color: #555;
+  }
+
+  .produk-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    padding: 20px;
+  }
+
+  .produk-card {
+    background-color: lightgray;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .produk-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+  }
+
+  .produk-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+
+  .produk-card h4 {
+    margin: 10px 0 5px;
+    color: rgba(169, 86, 61, 0.749);
+  }
+
+  .contact-container {
+    max-width: 750px;
+    margin: 70px auto;
+    background: #fff;
+    padding: 40px 50px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  }
+
+  .contact-container h2 {
+    color: rgb(140, 67, 3);
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 768px) {
+    header {
+      flex-direction: column;
+      gap: 10px;
+      padding: 20px;
+    }
+
+    nav ul {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .Tentang,
+    .contact-container {
+      margin: 30px 15px;
+      padding: 25px;
+    }
+
+    .hero h2 {
+      font-size: 1.8em;
+    }
+  }
+
+  .form-pesan {
+    max-width: 750px;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 30px 40px;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  .form-pesan h2 {
+    text-align: center;
+    color: rgb(140, 67, 3);
+    margin-bottom: 20px;
+  }
+
+  .form-pesan input,
+  .form-pesan textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    border: 1px solid #bbb;
+    font-size: 1em;
+  }
+
+  .form-pesan button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: #724529;
+    color: white;
+    font-size: 1em;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  footer {
+      background-color: #724529;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+      margin-top: 50px;
+    }
+    
+</style>
+<body>
+  <header>
+    <div class="logo-container">
+      <img src="https://i.pinimg.com/736x/c4/fd/9a/c4fd9a2fe4ed35a4789e77bf7c532473.jpg" alt="Logo Batik NUsantara">
+      <h1>Batik Nusantara</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#home">Beranda</a></li>
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#produk">Koleksi</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <h2>Selamat Datang di Toko Batik Nusantara</h2>
+    <p>Menjaga Warisan, Merangkai Keanggunan.</p>
+  </section>
+
+  <section class="Tentang" id="tentang">
+    <h3>Tentang Kami</h3>
+    <p><strong>Batik Nusantara</strong> hadir sebagai wujud cinta terhadap warisan budaya Indonesia.
+      Kami berkomitmen untuk melestarikan keindahan batik dari berbagai daerah di Nusantara, mulai dari motif 
+      klasik hingga kreasi modern yang tetap mempertahankan nilai tradisi. Setiap lembar batik yang kami hasilkan
+      dibuat dengan ketelitian dan rasa bangga akan budaya bangsa. Kami percaya bahwa batik bukan sekedar kain,
+      melainkan karya seni yang menyimpan cerita, makna, dan identitas Indonesia.</p>
+    <p>🌺 “Fashion bukan sekadar pakaian, tapi cara mengekspresikan keanggunanmu. Lihat pilihan terbaik di sini” 🌺</p>
+  </section>
+
+  <section class="produk-section" id="produk">
+    <h3>Koleksi Batik Nusantara</h3>
+    <p>💫 “Didesain khusus untuk kamu yang ingin tampil percaya diri dan berkelas di setiap kesempatan" 💫</p>
+
+    <div class="produk-container">
+      <div class="produk-card">
+        <img src="https://i.pinimg.com/1200x/8f/fe/32/8ffe32a84b5b9751dfc14196b2f2f637.jpg" alt="Batik Pria">
+        <h4>Batik Pekalongan</h4>
+        <p><strong>Kategori:</strong> Tunik Batik Pria</p>
+        <p><strong>Harga:</strong> Rp 200.000</p>
+      </div>
+
+      <div class="produk-card">
+        <img src="https://i.pinimg.com/736x/88/0d/fe/880dfeb36aec9e82d8323845367c6a16.jpg" alt="Batik Wanita">
+        <h4>Batik Cirebon</h4>
+        <p><strong>Kategori:</strong> Batik Wanita</p>
+        <p><strong>Harga:</strong> Rp 395.000</p>
+      </div>
+
+      <div class="produk-card">
+        <img src="https://i.pinimg.com/1200x/1c/bb/f8/1cbbf80c091c88470909cd4b79aeb213.jpg" alt="Batik Wanita">
+        <h4>Batik Pekalongan</h4>
+        <p><strong>Kategori:</strong> Blouse Batik Wanita</p>
+        <p><strong>Harga:</strong> Rp 280.000</p>
+      </div>
+
+      <div class="produk-card">
+        <img src="https://i.pinimg.com/1200x/77/fa/71/77fa71b44436793fbf15059fd0a4b6ff.jpg" alt="Batik Pria">
+        <h4>Batik Solo</h4>
+        <p><strong>Kategori:</strong> Batik Pria</p>
+        <p><strong>Harga:</strong> Rp 345.000</p>
+      </div>
+
+    </div>
+  </section>
+
+   <div class="form-pesan">
+    <h2>Form Pemesanan / Data Pembeli</h2>
+    <form>
+      <label>Nama:</label>
+      <input type="text" placeholder="Masukkan nama Anda">
+
+      <label>Nomor Telepon:</label>
+      <input type="text" placeholder="Masukkan nomor telepon">
+
+      <label>Alamat:</label>
+      <textarea rows="3" placeholder="Masukkan alamat lengkap"></textarea>
+
+      <button type="submit">Kirim</button>
+    </form>
+  </div>
+
+  <section class="contact-container" id="kontak">
+    <h2>Hubungi Kami</h2>
+    <p>📍 Alamat: Jl. Arteri Raya No.20, Surabaya, Jawa Timur</p>
+    <p>📞 Telepon: <a href="tel:+6289022812232">+62 8902 2812 232</a></p>
+    <p>✉ Email: <a href="mailto:alexandra@gmail.com">Alexandra@gmail.com</a></p>
+  </section>
+
+  <footer>
+    &copy; 2023 Batik Nusantara
+  </footer>
+
+</body>
+</html>
